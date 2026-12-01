@@ -18,7 +18,9 @@ const App = () => {
     const formData=new FormData();
     formData.append("name",data.name);
     formData.append("email",data.email);
-    formData.append("profile_pic",data.profilePic[0])
+    for(let file of data.profilePic){
+      formData.append("profile_pics",file)
+    }
     postData(formData)
     reset()
   }

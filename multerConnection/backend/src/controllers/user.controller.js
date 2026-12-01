@@ -1,6 +1,6 @@
 const getUserController=(req,res)=>{
     const body=req.body;
-    const file=req.file;
+    const file=req.files;
     console.log(body);
     console.log(file)
     res.status(201).json({

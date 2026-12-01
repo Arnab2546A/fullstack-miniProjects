@@ -3,6 +3,6 @@ const {getUserController}=require('../controllers/user.controller')
 const upload=require('../config/multer')
 const route=express.Router()
 
-route.post('/create',upload.single("profile_pic"),getUserController)
+route.post('/create',upload.array("profile_pics"),getUserController)
 
 module.exports=route
