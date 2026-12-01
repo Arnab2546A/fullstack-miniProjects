@@ -53,6 +53,7 @@ const Registration = ({handleSubmit,register,onSubmit}) => {
             accept="image/*"
             {...register("profilePic")}
             required
+            multiple
             className="w-full p-3 rounded-lg bg-gray-800 text-gray-300 border border-gray-700 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-purple-600 file:text-white hover:file:bg-purple-700"
           />
         </div>
