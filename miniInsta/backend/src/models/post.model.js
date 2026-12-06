@@ -10,6 +10,6 @@ const postSchema= new mongoose.Schema({
     },
 },{timestamp:true})
 
-postModel=mongoose.model("posts",postSchema);
+const postModel=mongoose.model("posts",postSchema);
 
 export default postModel;
