@@ -34,4 +34,25 @@ const createPostController=async (req,res)=>{
     }
 }
 
-export {createPostController}
+const getAllPostController=async (req,res)=>{
+    try{
+        const posts=await postModel.find();
+        if(posts){
+            return res.status(200).json({
+            message:"posts fetched successfully",
+            posts
+        })
+        }
+        else{
+            return res.status(200).json({
+                message:"there are no posts to fetch"
+            })
+        }
+        
+    }
+    catch(err){
+        return res.status(500).send("no post fetched")
+    }
+}
+
+export {createPostController,getAllPostController}
