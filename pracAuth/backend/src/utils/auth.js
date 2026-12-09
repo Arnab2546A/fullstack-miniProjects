@@ -17,4 +17,9 @@ const generateTokens=async (userId)=>{
     return {accessToken,refreshToken}
 }
 
-export default generateTokens
+const verifyAccessToken=async (accessToken)=>{
+    const decode=await jwt.verify(accessToken,config.ACCESS_TOKEN)
+    return decode;
+}
+
+export  {generateTokens,verifyAccessToken}

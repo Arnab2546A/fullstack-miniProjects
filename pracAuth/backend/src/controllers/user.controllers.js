@@ -1,6 +1,6 @@
 import userModel from '../model/user.model.js'
 import bcrypt from "bcryptjs"
-import generateTokens from '../utils/auth.js'
+import {generateTokens,verifyAccessToken} from '../utils/auth.js'
 const createUserController=async (req,res)=>{
     const {name,email,password}=req.body;
     try{
@@ -30,10 +30,10 @@ const createUserController=async (req,res)=>{
         {
             httpOnly:true
         })
-        console.log("E")
         res.status(201).json({
             message:"user created successfully",
-            user:updateUser
+            user:updateUser,
+            accessToken
         })
     }
     catch(err){
@@ -42,4 +42,18 @@ const createUserController=async (req,res)=>{
    
 }
 
-export {createUserController}
+const verifyUserController=async (req,res)=>{
+    try{
+        const accessToken=req.headers.authorization.split(" ")[1];
+        const userId=await verifyAccessToken(accessToken);
+        const user=await userModel.findById(userId.id);
+        res.status(200).json({
+            user
+        })
+    }
+    catch(err){
+        res.status(401).send("Invalid or expired access token")
+    }
+}
+
+export {createUserController,verifyUserController}
