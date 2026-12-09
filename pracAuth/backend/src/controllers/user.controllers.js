@@ -1,0 +1,45 @@
+import userModel from '../model/user.model.js'
+import bcrypt from "bcryptjs"
+import generateTokens from '../utils/auth.js'
+const createUserController=async (req,res)=>{
+    const {name,email,password}=req.body;
+    try{
+         const isUserExists=await userModel.findOne({email});
+    if(isUserExists){
+        return res.status(401).json({
+            message:"user already exists"
+        })
+    }
+    const user=await userModel.create({
+        name,
+        email,
+        passwordHash:await bcrypt.hash(password,10)
+    })
+    const {accessToken,refreshToken}=generateTokens(user._id)
+    const updateUser=await userModel.findByIdAndUpdate(
+        user._id,
+        {
+            refreshToken
+        },
+        {
+            returnDocument:after
+        }
+    )
+    res.cookie("refreshToken",
+        refreshToken,
+        {
+            httpOnly:true
+        })
+        console.log("E")
+        res.status(201).json({
+            message:"user created successfully",
+            user:updateUser
+        })
+    }
+    catch(err){
+        res.status(500).send("internal server error")
+    }
+   
+}
+
+export {createUserController}
