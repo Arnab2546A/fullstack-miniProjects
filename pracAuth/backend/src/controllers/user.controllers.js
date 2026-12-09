@@ -15,14 +15,14 @@ const createUserController=async (req,res)=>{
         email,
         passwordHash:await bcrypt.hash(password,10)
     })
-    const {accessToken,refreshToken}=generateTokens(user._id)
+    const {accessToken,refreshToken}=await generateTokens(user._id)
     const updateUser=await userModel.findByIdAndUpdate(
         user._id,
         {
             refreshToken
         },
         {
-            returnDocument:after
+            returnDocument:'after'
         }
     )
     res.cookie("refreshToken",
