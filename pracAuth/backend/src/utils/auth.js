@@ -1,14 +1,14 @@
 import jwt from "jsonwebtoken"
 import config from "../config/config.js"
 
-const generateTokens=async (userId)=>{
-    const accessToken=await jwt.sign(
+const generateTokens= (userId)=>{
+    const accessToken= jwt.sign(
         {id:userId},
         config.ACCESS_TOKEN,
         {expiresIn:'15min'}
     )
 
-    const refreshToken=await jwt.sign(
+    const refreshToken= jwt.sign(
         {id:userId},
         config.REFRESH_TOKEN,
         {expiresIn:'7d'}
@@ -17,9 +17,14 @@ const generateTokens=async (userId)=>{
     return {accessToken,refreshToken}
 }
 
-const verifyAccessToken=async (accessToken)=>{
-    const decode=await jwt.verify(accessToken,config.ACCESS_TOKEN)
+const verifyAccessToken= (accessToken)=>{
+    const decode= jwt.verify(accessToken,config.ACCESS_TOKEN)
     return decode;
 }
 
-export  {generateTokens,verifyAccessToken}
+const verifyRefreshToken=(refreshToken)=>{
+    const decode = jwt.verify(refreshToken,config.REFRESH_TOKEN)
+    return decode;
+}
+
+export  {generateTokens,verifyAccessToken,verifyRefreshToken}

@@ -1,6 +1,6 @@
 import userModel from '../model/user.model.js'
 import bcrypt from "bcryptjs"
-import {generateTokens,verifyAccessToken} from '../utils/auth.js'
+import {generateTokens,verifyAccessToken,verifyRefreshToken} from '../utils/auth.js'
 const createUserController=async (req,res)=>{
     const {name,email,password}=req.body;
     try{
@@ -15,7 +15,7 @@ const createUserController=async (req,res)=>{
         email,
         passwordHash:await bcrypt.hash(password,10)
     })
-    const {accessToken,refreshToken}=await generateTokens(user._id)
+    const {accessToken,refreshToken}= generateTokens(user._id)
     const updateUser=await userModel.findByIdAndUpdate(
         user._id,
         {
@@ -45,7 +45,7 @@ const createUserController=async (req,res)=>{
 const verifyUserController=async (req,res)=>{
     try{
         const accessToken=req.headers.authorization.split(" ")[1];
-        const userId=await verifyAccessToken(accessToken);
+        const userId= verifyAccessToken(accessToken);
         const user=await userModel.findById(userId.id);
         res.status(200).json({
             user
@@ -56,4 +56,39 @@ const verifyUserController=async (req,res)=>{
     }
 }
 
-export {createUserController,verifyUserController}
+const generateNewAccessTokenController=async (req,res)=>{
+        const token=req.cookies.refreshToken;
+    try{
+        const userId=verifyRefreshToken(token);
+        const user=await userModel.findById(userId.id);
+        if(token!==user.refreshToken){
+            const updateUser=await userModel.findByIdAndUpdate(
+                user._id,
+                {refreshToken:null},
+                {returnDocument:'after'}
+            );
+            res.clearCookie('refreshToken');
+            return res.status(401).json({
+                message:"unauthorized access",
+                updateUser
+            })
+        }
+        const {accessToken,refreshToken}=generateTokens(user._id);
+        const updateUser=await userModel.findByIdAndUpdate(
+                user._id,
+                {refreshToken},
+                {returnDocument:'after'}
+            );
+        res.cookie("refreshToken",refreshToken,{httpOnly:true})
+        res.status(201).json({
+            message:"tokens updated successfully",
+            updateUser,
+            accessToken
+        })
+    }
+    catch(err){
+        res.status(500).send("invalid or expired token")
+    }
+}
+
+export {createUserController,verifyUserController,generateNewAccessTokenController}
