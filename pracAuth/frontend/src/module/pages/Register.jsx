@@ -1,11 +1,15 @@
 import React from 'react'
 import {useForm} from 'react-hook-form'
 import useAPI from '../../config/api.js'
+import {userContext} from '../../context/UserProvider'
+import {useContext} from 'react'
 const Register = () => {
     const api=useAPI();
+    const {setAccessToken,accessToken}=useContext(userContext)
     const {
         register,
         handleSubmit,
+        reset,
         formState:{errors}
     }=useForm();
     const onSubmit=async (data)=>{
@@ -13,10 +17,12 @@ const Register = () => {
         try{
             const response=await api.post('/auth/register',data)
             console.log(response.data)
+            setAccessToken(response.data.accessToken);
         }
         catch(err){
             console.log(err)
         }
+        reset()
     }
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
