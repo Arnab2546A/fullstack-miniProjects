@@ -3,9 +3,11 @@ import {useForm} from 'react-hook-form'
 import useAPI from '../../config/api.js'
 import {userContext} from '../../context/UserProvider'
 import {useContext} from 'react'
+import {useNavigate} from 'react-router'
 const Register = () => {
+    const navigate=useNavigate();
     const api=useAPI();
-    const {setAccessToken,accessToken}=useContext(userContext)
+    const {setAccessToken,setUser,setEmail}=useContext(userContext)
     const {
         register,
         handleSubmit,
@@ -18,6 +20,9 @@ const Register = () => {
             const response=await api.post('/auth/register',data)
             console.log(response.data)
             setAccessToken(response.data.accessToken);
+            setUser(response.data.user.name)
+            setEmail(response.data.user.email)
+            navigate("/profile")
         }
         catch(err){
             console.log(err)
