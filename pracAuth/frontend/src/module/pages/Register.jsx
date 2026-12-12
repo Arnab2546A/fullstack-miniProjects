@@ -1,13 +1,22 @@
 import React from 'react'
 import {useForm} from 'react-hook-form'
+import useAPI from '../../config/api.js'
 const Register = () => {
+    const api=useAPI();
     const {
         register,
         handleSubmit,
         formState:{errors}
     }=useForm();
-    const onSubmit=(data)=>{
+    const onSubmit=async (data)=>{
         console.log(data)
+        try{
+            const response=await api.post('/auth/register',data)
+            console.log(response.data)
+        }
+        catch(err){
+            console.log(err)
+        }
     }
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
