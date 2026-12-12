@@ -5,15 +5,15 @@ export const userContext=createContext()
 const UserProvider = ({children}) => {
     const [user, setUser] = useState(null)
     const [accessToken, setAccessToken] = useState(null)
-    const [loading, setLoading] = useState(null)
+    const [email, setEmail] = useState(null)
 
     const value={
         user,
         setUser,
         accessToken,
         setAccessToken,
-        loading,
-        setLoading
+        email,
+        setEmail
     }
   return (
     <div>
