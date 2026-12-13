@@ -1,11 +1,14 @@
 import React from 'react'
 import {createContext,useState} from 'react'
-
 export const userContext=createContext()
+
+
+
 const UserProvider = ({children}) => {
     const [user, setUser] = useState(null)
     const [accessToken, setAccessToken] = useState(null)
     const [email, setEmail] = useState(null)
+    const [loading,setLoading]=useState(null)
 
     const value={
         user,
@@ -13,7 +16,9 @@ const UserProvider = ({children}) => {
         accessToken,
         setAccessToken,
         email,
-        setEmail
+        setEmail,
+        loading,
+        setLoading
     }
   return (
     <div>
