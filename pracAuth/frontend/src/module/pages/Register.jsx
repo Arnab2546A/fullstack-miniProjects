@@ -5,9 +5,12 @@ import {userContext} from '../../context/UserProvider'
 import {useContext} from 'react'
 import {useNavigate} from 'react-router'
 const Register = () => {
-    const navigate=useNavigate();
+    const navigate=useNavigate()
+    const {setAccessToken,setUser,setEmail,loading}=useContext(userContext)
+    if(loading){
+        return <h1>loading...</h1>
+    }
     const api=useAPI();
-    const {setAccessToken,setUser,setEmail}=useContext(userContext)
     const {
         register,
         handleSubmit,
@@ -22,7 +25,7 @@ const Register = () => {
             setAccessToken(response.data.accessToken);
             setUser(response.data.user.name)
             setEmail(response.data.user.email)
-            navigate("/profile")
+            navigate('/profile')
         }
         catch(err){
             console.log(err)
