@@ -1,7 +1,8 @@
 import express from 'express'
-import {shortUrlController,getUrlsController} from '../controllers/url.controllers.js'
+import {shortUrlController,getUrlsController,getShortUrlController} from '../controllers/url.controllers.js'
 const route=express.Router()
 
-route.post('/',shortUrlController)
-route.get('/',getUrlsController)
+route.post('/api/url',shortUrlController)
+route.get('/api/url',getUrlsController)
+route.get('/:code',getShortUrlController)
 export default route;

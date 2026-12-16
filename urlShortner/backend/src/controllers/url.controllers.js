@@ -41,4 +41,27 @@ const getUrlsController=async (req,res)=>{
     
 }
 
-export {shortUrlController,getUrlsController}
+const getShortUrlController=async (req,res)=>{
+    const {code}=req.params
+    const shortUrl=await urlModel.findOne({
+        shortCode:code
+    })
+    if(!shortUrl){
+        return res.status(400).send("URL does not exist")
+    }
+    res.redirect(302,shortUrl.originalUrl)
+
+    const updateConut=await urlModel.findOneAndUpdate({
+        shortCode:code
+    },
+    {
+        $inc:{
+            clicks:1
+        }
+    },
+    {
+        returnDocument:"after"
+    })
+}
+
+export {shortUrlController,getUrlsController,getShortUrlController}
