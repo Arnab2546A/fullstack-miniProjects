@@ -25,8 +25,20 @@ const shortUrlController=async (req,res)=>{
     catch(err){
         res.status(500).send("internal server error")
     }
-
-
 }
 
-export {shortUrlController}
+const getUrlsController=async (req,res)=>{
+    const urls=await urlModel.find()
+    try{
+        res.status(200).json({
+        message:"urls fetched successfully",
+        urls
+    })
+    }
+    catch(err){
+        res.status(500).send("Internal server error")
+    }
+    
+}
+
+export {shortUrlController,getUrlsController}
