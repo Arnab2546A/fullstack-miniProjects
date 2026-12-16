@@ -1,7 +1,11 @@
 const values= "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
-
-let generatedCode=""
+const generateCode=()=>{
+let generatedValue=""
 for(let i=0;i<6;i++){
-    generatedCode+=values.charAt(Math.floor(Math.random()*values.length))
+    generatedValue+=values.charAt(Math.floor(Math.random()*values.length))
 }
-console.log(generatedCode)
+console.log(generatedValue)
+return generatedValue
+}
+
+export default generateCode;
