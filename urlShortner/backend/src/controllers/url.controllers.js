@@ -64,4 +64,13 @@ const getShortUrlController=async (req,res)=>{
     })
 }
 
-export {shortUrlController,getUrlsController,getShortUrlController}
+const deleteShortUrlController=async (req,res)=>{
+    const {id}=req.params;
+    const url=await urlModel.findById(id);
+    if(!url){
+        return res.status(400).send("url does not exist")
+    }
+    await urlModel.findByIdAndDelete(url._id)
+    res.status(200).send("url deleted successfully")
+}
+export {shortUrlController,getUrlsController,getShortUrlController,deleteShortUrlController}
