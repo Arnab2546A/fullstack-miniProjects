@@ -1,0 +1,32 @@
+import urlModel from '../model/url.model.js'
+import generateCode from '../utils/generateCode.js'
+
+const shortUrlController=async (req,res)=>{
+    const {url}=req.body
+
+    if(!url){
+        return res.status(400).send("empty input")
+    }
+
+    if(!url.startsWith('http://')&&!url.startsWith('https://')){
+        return res.status(400).send("give valid url")
+    }
+    const code=generateCode()
+    try{
+        const newUrl=await urlModel.create({
+        originalUrl:url,
+        shortCode:code
+    })
+    res.status(201).json({
+        message:"short url created successfully",
+        newUrl
+    })
+    }
+    catch(err){
+        res.status(500).send("internal server error")
+    }
+
+
+}
+
+export {shortUrlController}
