@@ -38,7 +38,7 @@ const App = () => {
   const [urls, setUrls] = useState(dummyUrls)
   const [input, setInput] = useState("")
   const [currentUrl, setCurrentUrl] = useState("");
-
+  const [copyButton, setCopyButton] = useState(null)
   const handleGenerate=async (e)=>{
     e.preventDefault();
     console.log(input)
@@ -46,6 +46,20 @@ const App = () => {
       const response=await axios.post('/api/url',{url:input})
       console.log(response)
       setCurrentUrl(`http://localhost:3000/${response.data.newUrl.shortCode}`)
+    }
+    catch(err){
+      console.log(err)
+    }
+  }
+
+  const handleCopy=async (url)=>{
+    try{
+      await navigator.clipboard.writeText(url)
+    setCopyButton(url)
+    console.log("copied to clipboard")
+    setTimeout(() => {
+      setCopyButton(null)
+    }, 2500);
     }
     catch(err){
       console.log(err)
@@ -71,7 +85,7 @@ const App = () => {
         </button>
       </form>
 
-      { (
+      { ( currentUrl &&
         <section className="mx-auto mb-10 max-w-2xl">
           <h2 className="mb-3 text-xl font-semibold">Shortened URL</h2>
 
@@ -84,10 +98,12 @@ const App = () => {
 
             <button
               type="button"
-              // onClick={() => handleCopy(currentUrl)}
-              className="rounded-lg bg-green-600 px-5 hover:bg-green-700"
+              onClick={()=>handleCopy(currentUrl)}
+              className={`rounded-lg bg-green-600 px-5 hover:bg-green-700 ${
+                (copyButton===currentUrl)?"bg-green-600 opacity-50": "bg-blue-600 hover:bg-blue-700"
+              }`}
             >
-              Copy
+              {(copyButton===currentUrl)?"Copied": "Copy"}
             </button>
           </div>
         </section>
