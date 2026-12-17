@@ -1,41 +1,10 @@
-import {useState} from 'react'
+import {useState,useEffect} from 'react'
 import './App.css'
 import axios from 'axios'
-const dummyUrls = [
-  {
-    shortCode: "aB12xY",
-    shortUrl: "http://localhost:5000/aB12xY",
-    originalUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    clicks: 124
-  },
-  {
-    shortCode: "kL89pQ",
-    shortUrl: "http://localhost:5000/kL89pQ",
-    originalUrl: "https://github.com/Arnab2546A/fullstack-miniProjects",
-    clicks: 87
-  },
-  {
-    shortCode: "mN45rT",
-    shortUrl: "http://localhost:5000/mN45rT",
-    originalUrl: "https://www.google.com/search?q=javascript+tutorial",
-    clicks: 256
-  },
-  {
-    shortCode: "xZ78wB",
-    shortUrl: "http://localhost:5000/xZ78wB",
-    originalUrl: "https://react.dev/learn",
-    clicks: 43
-  },
-  {
-    shortCode: "pQ23vC",
-    shortUrl: "http://localhost:5000/pQ23vC",
-    originalUrl: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
-    clicks: 19
-  }
-];
+
 
 const App = () => {
-  const [urls, setUrls] = useState(dummyUrls)
+  const [urls, setUrls] = useState([])
   const [input, setInput] = useState("")
   const [currentUrl, setCurrentUrl] = useState("");
   const [copyButton, setCopyButton] = useState(null)
@@ -50,6 +19,8 @@ const App = () => {
     catch(err){
       console.log(err)
     }
+    fetchUrls()
+    setInput("")
   }
 
   const handleCopy=async (url)=>{
@@ -65,6 +36,25 @@ const App = () => {
       console.log(err)
     }
   }
+
+  const fetchUrls=async ()=>{
+    try{
+      const response=await axios.get('/api/url')
+      setUrls(response.data.urls)
+    }
+    catch(err){
+      console.log(err)
+    }
+  }
+  useEffect(() => {
+    fetchUrls();
+
+    setInterval(() => {
+      fetchUrls()
+    },3000);
+   
+  }, [])
+  
   return (
     <div className="min-h-screen bg-slate-950 p-8 text-white">
 
@@ -130,10 +120,14 @@ const App = () => {
   <div className="flex shrink-0 gap-3">
     <button
       type="button"
-      // onClick={() => handleCopy(url.shortUrl)}
-      className="rounded-lg bg-blue-600 px-4 py-2 hover:bg-blue-700"
+      onClick={() => handleCopy(`http://localhost:3000/${url.shortCode}`)}
+      className={`rounded-lg px-4 py-2 transition-all duration-300 ${
+      copyButton === url.shortCode
+    ? "bg-green-600 opacity-50 cursor-default"
+    : "bg-blue-600 hover:bg-blue-700"
+}`}
     >
-      Copy
+      {copyButton === url.shortCode?"Copied":"Copy"}
     </button>
 
     <button
