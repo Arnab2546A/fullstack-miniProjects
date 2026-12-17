@@ -5,5 +5,5 @@ const route=express.Router()
 route.post('/api/url',shortUrlController)
 route.get('/api/url',getUrlsController)
 route.get('/:code',getShortUrlController)
-route.delete('/:id',deleteShortUrlController)
+route.delete('/api/:id',deleteShortUrlController)
 export default route;

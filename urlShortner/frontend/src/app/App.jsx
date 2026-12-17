@@ -54,6 +54,17 @@ const App = () => {
     },3000);
    
   }, [])
+
+   const handleDelete=async (id)=>{
+    try{
+      const response=await axios.delete(`/api/${id}`)
+      fetchUrls()
+      console.log(response)
+    }
+    catch(err){
+      console.log(err)
+    }
+  }
   
   return (
     <div className="min-h-screen bg-slate-950 p-8 text-white">
@@ -105,7 +116,7 @@ const App = () => {
         {urls.length === 0 ? (
           <p className="text-slate-400">No shortened URLs yet.</p>
         ) : (
-          urls.map(url => (
+          urls.slice().reverse().map(url => (
             <article key={url.shortCode} className="mb-4 flex items-center justify-between gap-6 rounded-lg border border-slate-700 bg-slate-900 p-5">
   <p className="font-semibold text-blue-400">{url.shortCode}</p>
 
@@ -122,17 +133,17 @@ const App = () => {
       type="button"
       onClick={() => handleCopy(`http://localhost:3000/${url.shortCode}`)}
       className={`rounded-lg px-4 py-2 transition-all duration-300 ${
-      copyButton === url.shortCode
-    ? "bg-green-600 opacity-50 cursor-default"
+      copyButton === `http://localhost:3000/${url.shortCode}`
+    ? "bg-blue-600 opacity-50 cursor-default"
     : "bg-blue-600 hover:bg-blue-700"
 }`}
     >
-      {copyButton === url.shortCode?"Copied":"Copy"}
+      {copyButton ===`http://localhost:3000/${url.shortCode}`?"Copied":"Copy"}
     </button>
 
     <button
       type="button"
-      // onClick={() => handleDelete(url.shortCode)}
+      onClick={() => handleDelete(url._id)}
       className="rounded-lg bg-red-600 px-4 py-2 hover:bg-red-700"
     >
       Delete
